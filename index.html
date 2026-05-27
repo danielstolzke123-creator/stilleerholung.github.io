@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Tage Life Reset Plan – Kostenloser Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:     #141210;
+    --warm:    #1e1b18;
+    --canvas:  #f8f5f0;
+    --cream:   #ede9e2;
+    --gold:    #b8955a;
+    --gold-lt: #d4b07a;
+    --muted:   #7a7268;
+    --line:    #ddd8cf;
+    --white:   #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; line-height: 1.15; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--warm);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '7';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(280px, 45vw, 520px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -54%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 8vw, 88px);
+    color: var(--white);
+    text-align: center;
+    max-width: 820px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s ease forwards;
+  }
+
+  .hero-title em {
+    color: var(--gold-lt);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    max-width: 480px;
+    margin-top: 22px;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s ease forwards;
+  }
+
+  .hero-form {
+    margin-top: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s ease forwards;
+  }
+
+  .input-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .input-wrap input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-wrap input::placeholder { color: rgba(255,255,255,0.3); }
+  .input-wrap input:focus { border-color: var(--gold); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 17px 24px;
+    background: var(--gold);
+    border: none;
+    border-radius: 4px;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .hero-disclaimer {
+    font-size: 11px;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .trust-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 100px 24px; }
+  .section-inner { max-width: 1060px; margin: 0 auto; }
+  .section-inner.narrow { max-width: 640px; }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  /* ── PAIN SECTION ── */
+  .pain-section { background: var(--canvas); }
+
+  .pain-headline {
+    font-size: clamp(34px, 5vw, 58px);
+    color: var(--ink);
+    max-width: 700px;
+    margin-bottom: 30px;
+  }
+
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pain-list li {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+
+  .pain-list li:hover { color: var(--ink); }
+
+  .pain-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 9px;
+  }
+
+  /* ── SOLUTION ── */
+  .solution-section { background: var(--ink); }
+
+  .solution-headline {
+    font-size: clamp(34px, 5vw, 58px);
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .solution-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 60px;
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .day-card {
+    background: var(--ink);
+    padding: 28px 26px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .day-card:hover { background: #1e1b18; }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .day-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.38);
+    line-height: 1.65;
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: var(--gold);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 46px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.45;
+  }
+
+  .quote-attr {
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(20,18,16,0.5);
+  }
+
+  /* ── WHAT YOU GET ── */
+  .get-section { background: var(--canvas); }
+
+  .get-headline {
+    font-size: clamp(34px, 5vw, 54px);
+    color: var(--ink);
+    margin-bottom: 50px;
+  }
+
+  .get-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+  }
+
+  .get-card {
+    padding: 28px 24px 24px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .get-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  .get-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .get-icon svg { width: 16px; height: 16px; }
+
+  .get-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .get-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── FOR WHO ── */
+  .forwho-section {
+    background: var(--cream);
+    padding: 100px 24px;
+  }
+
+  .forwho-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+
+  @media (max-width: 600px) {
+    .forwho-grid { grid-template-columns: 1fr; }
+  }
+
+  .forwho-col { padding: 40px 36px; }
+  .forwho-col:first-child { border-right: 1px solid var(--line); }
+
+  @media (max-width: 600px) {
+    .forwho-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+
+  .forwho-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .forwho-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .forwho-list li {
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.55;
+  }
+
+  .forwho-list li span.mark {
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .yes .mark { color: #6b8f71; }
+  .no  .mark { color: #c47e4a; }
+
+  /* ── FINAL CTA ── */
+  .cta-section {
+    background: var(--warm);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,149,90,0.1) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-headline {
+    font-size: clamp(36px, 6vw, 68px);
+    color: var(--white);
+    max-width: 680px;
+    margin: 0 auto 16px;
+  }
+
+  .cta-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 42px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .cta-form input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+  }
+
+  .cta-form input::placeholder { color: rgba(255,255,255,0.28); }
+  .cta-form input:focus { border-color: var(--gold); }
+
+  .cta-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 36px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-handle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 18px;
+    opacity: 0.5;
+    margin: 10px 0 40px;
+    letter-spacing: 0.3em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .trust-bar { gap: 20px; }
+    .section { padding: 70px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <p class="hero-eyebrow">Kostenloser Guide · Sofort-Download</p>
+  <h1 class="hero-title">
+    7 Tage.<br>
+    <em>Wieder du selbst</em><br>
+    werden.
+  </h1>
+  <p class="hero-sub">
+    Für Menschen, die funktionieren — und innerlich leer sind.
+    Ein ehrlicher Plan. Kein Selbsthilfe-Klischee.
+  </p>
+  <form class="hero-form" onsubmit="handleSubmit(event)">
+    <div class="input-wrap">
+      <input type="email" id="email1" placeholder="deine@email.de" autocomplete="email" required>
+    </div>
+    <button type="submit" class="btn-primary">Jetzt kostenlos herunterladen →</button>
+    <p class="hero-disclaimer">Kein Spam. Kein Abo. Einmal Klick — fertig.</p>
+  </form>
+</section>
+
+<!-- ── TRUST BAR ─────────────────────────────────────────────────────────── -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    100% kostenlos
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+    Kein Passwort nötig
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    10–20 Min täglich
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+    Ohne Vorwissen umsetzbar
+  </div>
+</div>
+
+<!-- ── PAIN ──────────────────────────────────────────────────────────────── -->
+<section class="section pain-section">
+  <div class="section-inner">
+    <span class="section-tag reveal">Kennst du das?</span>
+    <h2 class="pain-headline reveal">
+      Du tust alles richtig —<br>
+      und fühlst dich trotzdem<br>
+      <em class="serif" style="color:var(--gold)">nicht wirklich gut.</em>
+    </h2>
+    <div class="ornament reveal">· · ·</div>
+    <ul class="pain-list">
+      <li class="reveal">Du wachst morgens auf und bist schon erschöpft — bevor der Tag begonnen hat.</li>
+      <li class="reveal">Du funktionierst nach außen. Aber innen ist es still geworden.</li>
+      <li class="reveal">Urlaub hilft kurz. Danach ist alles wieder wie vorher.</li>
+      <li class="reveal">Du erinnerst dich nicht mehr, wann du dich zuletzt wirklich leicht gefühlt hast.</li>
+      <li class="reveal">Du willst etwas ändern — weißt aber nicht wo anfangen.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── QUOTE ─────────────────────────────────────────────────────────────── -->
+<div class="quote-section">
+  <p class="quote-text reveal">
+    „Du bist nicht kaputt.<br>Du bist leer.<br>Und leer kann sich wieder füllen."
+  </p>
+  <p class="quote-attr reveal">@stille.erholung</p>
+</div>
+
+<!-- ── SOLUTION / DAYS ───────────────────────────────────────────────────── -->
+<section class="section solution-section">
+  <div class="section-inner">
+    <span class="section-tag reveal">Der Plan</span>
+    <h2 class="solution-headline reveal">
+      7 Tage. Ein Thema.<br>
+      <em>Ein Schritt.</em>
+    </h2>
+    <p class="solution-sub reveal">
+      Kein 90-Minuten-Morgenritual. Keine Transformation über Nacht.
+      Nur ehrliche, kleine Schritte — die sich summieren.
+    </p>
+    <div class="days-grid reveal">
+      <div class="day-card">
+        <p class="day-num">Tag 01</p>
+        <h3 class="day-title">Ankommen &amp; ehrlich sein</h3>
+        <p class="day-desc">Bevor du etwas veränderst, siehst du, wo du wirklich stehst.</p>
+      </div>
+      <div class="day-card">
+        <p class="day-num">Tag 02</p>
+        <h3 class="day-title">Den Körper wecken</h3>
+        <p class="day-desc">Dein Körper trägt dich. Heute beginnst du, ihn dafür zu ehren.</p>
+      </div>
+      <div class="day-card">
+        <p class="day-num">Tag 03</p>
+        <h3 class="day-title">Ordnung im Außen</h3>
+        <p class="day-desc">Ein aufgeräumter Raum ist ein Signal ans Gehirn: Du hast die Kontrolle.</p>
+      </div>
+      <div class="day-card">
+        <p class="day-num">Tag 04</p>
+        <h3 class="day-title">Energie schützen</h3>
+        <p class="day-desc">Du kannst nicht aus einem leeren Becher geben. Heute füllst du ihn wieder.</p>
+      </div>
+      <div class="day-card">
+        <p class="day-num">Tag 05</p>
+        <h3 class="day-title">Fokus finden</h3>
+        <p class="day-desc">Klarheit entsteht nicht durch mehr Nachdenken — sondern durch weniger.</p>
+      </div>
+      <div class="day-card">
+        <p class="day-num">Tag 06</p>
+        <h3 class="day-title">Verbindung aufbauen</h3>
+        <p class="day-desc">Einsamkeit und Erschöpfung gehen Hand in Hand. Heute brichst du das Muster.</p>
+      </div>
+      <div class="day-card" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08);">
+        <p class="day-num">Tag 07</p>
+        <h3 class="day-title">Neu beginnen — bewusst</h3>
+        <p class="day-desc">Das hier ist kein Ende. Es ist der erste Tag einer neuen Gewohnheit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT YOU GET ──────────────────────────────────────────────────────── -->
+<section class="section get-section">
+  <div class="section-inner">
+    <span class="section-tag reveal">Was du bekommst</span>
+    <h2 class="get-headline reveal">Alles was du<br><em class="serif">wirklich brauchst.</em></h2>
+    <div class="get-grid">
+      <div class="get-card reveal">
+        <div class="get-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <h3 class="get-title">7 konkrete Tagesaufgaben</h3>
+        <p class="get-text">Jede dauert 10 bis 20 Minuten. Kein Vorwissen, keine Ausrüstung, kein freier Tag nötig.</p>
+      </div>
+      <div class="get-card reveal">
+        <div class="get-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="get-title">7 Reflexionsfragen</h3>
+        <p class="get-text">Die unbequemen Fragen, die du dir selbst nie stellst — aber die alles verändern können.</p>
+      </div>
+      <div class="get-card reveal">
+        <div class="get-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="get-title">7 Tages-Challenges</h3>
+        <p class="get-text">Klein, aber wirkungsvoll. Optional — aber genau das, was den Unterschied macht.</p>
+      </div>
+      <div class="get-card reveal">
+        <div class="get-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="get-title">Ausfüllbare Checkliste</h3>
+        <p class="get-text">Eine Übersichtsseite für alle 7 Tage — zum Abhaken, zum Sehen wie weit du gekommen bist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOR WHO ───────────────────────────────────────────────────────────── -->
+<section class="forwho-section">
+  <div class="section-inner reveal">
+    <span class="section-tag">Für wen?</span>
+    <h2 style="font-size:clamp(32px,5vw,52px);margin-bottom:36px;color:var(--ink)">
+      Dieser Guide ist<br><em class="serif">für dich — und nicht für dich.</em>
+    </h2>
+    <div class="forwho-grid">
+      <div class="forwho-col">
+        <p class="forwho-col-title">
+          <span style="color:#6b8f71;font-size:20px">✓</span>
+          Das passt zu dir
+        </p>
+        <ul class="forwho-list yes">
+          <li><span class="mark">✓</span> Du fühlst dich erschöpft, weißt aber nicht warum</li>
+          <li><span class="mark">✓</span> Du funktionierst — aber Freude fehlt schon lange</li>
+          <li><span class="mark">✓</span> Du willst etwas verändern, weißt aber nicht wo anfangen</li>
+          <li><span class="mark">✓</span> Du hast wenig Zeit, aber den Wunsch nach mehr Klarheit</li>
+          <li><span class="mark">✓</span> Du willst keine Theorie — du willst etwas spüren</li>
+        </ul>
+      </div>
+      <div class="forwho-col">
+        <p class="forwho-col-title">
+          <span style="color:#c47e4a;font-size:20px">—</span>
+          Das ist nicht dein Guide
+        </p>
+        <ul class="forwho-list no">
+          <li><span class="mark">—</span> Du suchst ein Wundermittel das alles über Nacht ändert</li>
+          <li><span class="mark">—</span> Du willst eine komplexe 90-Minuten-Morgenroutine</li>
+          <li><span class="mark">—</span> Du erwartest medizinischen Rat oder Therapieersatz</li>
+          <li><span class="mark">—</span> Du bist bereit, aber noch nicht bereit, ehrlich zu sein</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ─────────────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <h2 class="cta-headline reveal">
+    Bereit für<br>
+    <em>7 Tage?</em>
+  </h2>
+  <p class="cta-sub reveal">
+    Kostenlos. Sofort. Ohne Kreditkarte.
+    Nur du und sieben ehrliche Schritte.
+  </p>
+  <form class="cta-form reveal" onsubmit="handleSubmit(event)">
+    <input type="email" id="email2" placeholder="deine@email.de" autocomplete="email" required>
+    <button type="submit" class="btn-primary">Jetzt herunterladen — kostenlos →</button>
+    <p class="cta-note">Kein Spam · Jederzeit abmeldbar · DSGVO-konform</p>
+  </form>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer>
+  <p class="footer-handle">@stille.erholung</p>
+  <p class="footer-note">Kein Impressum erforderlich für private Nutzung · Alle Angaben ohne Gewähr · Kein Ersatz für professionelle Beratung</p>
+</footer>
+
+<!-- ── SUCCESS MODAL ─────────────────────────────────────────────────────── -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:var(--canvas);max-width:420px;width:90%;padding:48px 36px;text-align:center;border-radius:2px;">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);margin-bottom:16px;">✓</p>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--ink);margin-bottom:12px;">Du bist dabei.</h3>
+    <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:28px;">Schau in dein Postfach — dein Guide ist unterwegs.<br>Starte heute noch mit Tag 1.</p>
+    <button onclick="document.getElementById('modal').style.display='none'" style="padding:13px 28px;background:var(--ink);color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;">Schließen</button>
+  </div>
+</div>
+
+<script>
+  // ── Scroll reveal ─────────────────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Form submit ───────────────────────────────────────────────────────
+  function handleSubmit(e) {
+    e.preventDefault();
+    const modal = document.getElementById('modal');
+    modal.style.display = 'flex';
+    // In production: replace with your email service API call
+    // e.g. Mailchimp, ConvertKit, MailerLite
+  }
+
+  // ── Close modal on backdrop click ────────────────────────────────────
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+</script>
+</body>
+</html>
